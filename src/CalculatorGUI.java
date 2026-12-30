@@ -1,13 +1,14 @@
+
 import javax.swing.JFrame;
 import javax.swing.JPanel;
 import javax.swing.JTextField;
 import javax.swing.JButton;
-import javax.swing.Timer;
 
 import java.awt.Font;
 import java.awt.Graphics;
 import java.awt.GridLayout;
-import java.awt.event.ActionListener;
+import java.util.HashMap;
+import java.util.Map;
 import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.Dimension;
@@ -16,6 +17,7 @@ public class CalculatorGUI {
 
     public CalculatorGUI() {
 
+        // Colores
         Color lightGrey = new Color(175, 175, 175);
         Color lightGreyHover = new Color(205, 205, 205);
         Color darkGrey = new Color(107, 105, 105);
@@ -23,7 +25,6 @@ public class CalculatorGUI {
         Color orange = new Color(255, 146, 0);
         Color orangeHover = new Color(255, 196, 0);
         Color bgColor = new Color(28, 28, 28);
-        
 
         JFrame window = new JFrame("Calculator");
 
@@ -36,7 +37,7 @@ public class CalculatorGUI {
         p.setLayout(new BorderLayout());
         p.setBackground(bgColor);
         window.add(p, BorderLayout.NORTH);
-        
+
         JTextField textField = new JTextField("0");
         textField.setFont(new Font("Helvetica Neue", Font.PLAIN, 60));
         textField.setHorizontalAlignment(JTextField.RIGHT);
@@ -47,41 +48,59 @@ public class CalculatorGUI {
         textField.setPreferredSize(new Dimension(380, 120));
 
         p.add(textField, BorderLayout.CENTER);
-        window.add(p, BorderLayout.NORTH);
 
         JPanel calculatorPanel = new JPanel();
         calculatorPanel.setLayout(new GridLayout(0, 4, 0, 0));
-
         calculatorPanel.setBorder(javax.swing.BorderFactory.createEmptyBorder(0, 10, 0, 10));
         calculatorPanel.setBackground(bgColor);
         window.add(calculatorPanel, BorderLayout.CENTER);
 
-        calculatorPanel.add(createButton("<=", lightGrey, lightGreyHover));
-        calculatorPanel.add(createButton("AC", lightGrey, lightGreyHover));
-        calculatorPanel.add(createButton("%", lightGrey, lightGreyHover));
-        calculatorPanel.add(createButton("/", orange, orangeHover));
-        calculatorPanel.add(createButton("7", darkGrey, darkGreyHover));
-        calculatorPanel.add(createButton("8", darkGrey, darkGreyHover));
-        calculatorPanel.add(createButton("9", darkGrey, darkGreyHover));
-        calculatorPanel.add(createButton("x", orange, orangeHover));
-        calculatorPanel.add(createButton("4", darkGrey, darkGreyHover));
-        calculatorPanel.add(createButton("5", darkGrey, darkGreyHover));
-        calculatorPanel.add(createButton("6", darkGrey, darkGreyHover));
-        calculatorPanel.add(createButton("-", orange, orangeHover));
-        calculatorPanel.add(createButton("1", darkGrey, darkGreyHover));
-        calculatorPanel.add(createButton("2", darkGrey, darkGreyHover));
-        calculatorPanel.add(createButton("3", darkGrey, darkGreyHover));
-        calculatorPanel.add(createButton("+", orange, orangeHover));
-        calculatorPanel.add(createButton("+/-", darkGrey, darkGreyHover));
-        calculatorPanel.add(createButton("0", darkGrey, darkGreyHover));
-        calculatorPanel.add(createButton(",", darkGrey, darkGreyHover));
-        calculatorPanel.add(createButton("=", orange, orangeHover));
+        // HashMap para guardar los botones
+        Map<String, JButton> buttons = new HashMap<>();
+
+        // Crear botones
+        addCalculatorButton(calculatorPanel, "<=", lightGrey, lightGreyHover, buttons);
+        addCalculatorButton(calculatorPanel, "AC", lightGrey, lightGreyHover, buttons);
+        addCalculatorButton(calculatorPanel, "%", lightGrey, lightGreyHover, buttons);
+        addCalculatorButton(calculatorPanel, "/", orange, orangeHover, buttons);
+
+        addCalculatorButton(calculatorPanel, "7", darkGrey, darkGreyHover, buttons);
+        addCalculatorButton(calculatorPanel, "8", darkGrey, darkGreyHover, buttons);
+        addCalculatorButton(calculatorPanel, "9", darkGrey, darkGreyHover, buttons);
+        addCalculatorButton(calculatorPanel, "x", orange, orangeHover, buttons);
+
+        addCalculatorButton(calculatorPanel, "4", darkGrey, darkGreyHover, buttons);
+        addCalculatorButton(calculatorPanel, "5", darkGrey, darkGreyHover, buttons);
+        addCalculatorButton(calculatorPanel, "6", darkGrey, darkGreyHover, buttons);
+        addCalculatorButton(calculatorPanel, "-", orange, orangeHover, buttons);
+
+        addCalculatorButton(calculatorPanel, "1", darkGrey, darkGreyHover, buttons);
+        addCalculatorButton(calculatorPanel, "2", darkGrey, darkGreyHover, buttons);
+        addCalculatorButton(calculatorPanel, "3", darkGrey, darkGreyHover, buttons);
+        addCalculatorButton(calculatorPanel, "+", orange, orangeHover, buttons);
+
+        addCalculatorButton(calculatorPanel, "+/-", darkGrey, darkGreyHover, buttons);
+        addCalculatorButton(calculatorPanel, "0", darkGrey, darkGreyHover, buttons);
+        addCalculatorButton(calculatorPanel, ",", darkGrey, darkGreyHover, buttons);
+        addCalculatorButton(calculatorPanel, "=", orange, orangeHover, buttons);
 
         window.setVisible(true);
-
     }
 
-    public JButton createButton(String text, Color color, Color hoverColor){
+    private void addCalculatorButton(
+        JPanel panel,
+        String text,
+        Color color,
+        Color hoverColor,
+        Map<String, JButton> buttons
+    ) {
+        JButton button = createButton(text, color, hoverColor);
+
+        buttons.put(text, button);
+        panel.add(button);
+    }
+
+    public JButton createButton(String text, Color color, Color hoverColor) {
 
         JButton button = new JButton(text) {
             @Override
@@ -99,8 +118,6 @@ public class CalculatorGUI {
             }
         };
 
-        
-            
         button.getModel().addChangeListener(event -> {
             if (button.getModel().isPressed()) {
                 button.setBackground(hoverColor);
@@ -108,8 +125,6 @@ public class CalculatorGUI {
                 button.setBackground(color);
             }
         });
-    
-       
 
         button.setBackground(color);
         button.setForeground(Color.WHITE);
@@ -121,6 +136,5 @@ public class CalculatorGUI {
         button.setBorderPainted(false);
 
         return button;
-
     }
 }
