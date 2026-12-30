@@ -3,6 +3,7 @@ import javax.swing.JFrame;
 import javax.swing.JPanel;
 import javax.swing.JTextField;
 import javax.swing.KeyStroke;
+import javax.swing.AbstractAction;
 import javax.swing.ActionMap;
 import javax.swing.InputMap;
 import javax.swing.JButton;
@@ -11,6 +12,7 @@ import javax.swing.JComponent;
 import java.awt.Font;
 import java.awt.Graphics;
 import java.awt.GridLayout;
+import java.awt.event.ActionEvent;
 import java.util.HashMap;
 import java.util.Map;
 import java.awt.BorderLayout;
@@ -65,30 +67,14 @@ public class CalculatorGUI {
 
         inputMap.put(KeyStroke.getKeyStroke("BACK_SPACE"), "<=");
         inputMap.put(KeyStroke.getKeyStroke("ESCAPE"), "AC");
+        inputMap.put(KeyStroke.getKeyStroke('º'), "+/-");
         inputMap.put(KeyStroke.getKeyStroke('%'), "%");
         inputMap.put(KeyStroke.getKeyStroke('/'), "/");
-        
-        inputMap.put(KeyStroke.getKeyStroke('7'), "7");
-        inputMap.put(KeyStroke.getKeyStroke('8'), "8");
-        inputMap.put(KeyStroke.getKeyStroke('9'), "9");
-        inputMap.put(KeyStroke.getKeyStroke('*'), "*");
-
-        inputMap.put(KeyStroke.getKeyStroke('4'), "4");
-        inputMap.put(KeyStroke.getKeyStroke('5'), "5");
-        inputMap.put(KeyStroke.getKeyStroke('6'), "6");
         inputMap.put(KeyStroke.getKeyStroke('-'), "-");
-
-        inputMap.put(KeyStroke.getKeyStroke('1'), "1");
-        inputMap.put(KeyStroke.getKeyStroke('2'), "2");
-        inputMap.put(KeyStroke.getKeyStroke('3'), "3");
         inputMap.put(KeyStroke.getKeyStroke('+'), "+");
-
-        inputMap.put(KeyStroke.getKeyStroke('º'), "+/-");
-        inputMap.put(KeyStroke.getKeyStroke('0'), "0");
         inputMap.put(KeyStroke.getKeyStroke(','), ",");
         inputMap.put(KeyStroke.getKeyStroke('='), "=");
-
-        ActionMap actionMap = window.getRootPane().getActionMap();
+        inputMap.put(KeyStroke.getKeyStroke('*'), "x");
 
         // Crear botones
         addCalculatorButton(calculatorPanel, "<=", lightGrey, lightGreyHover, buttons);
@@ -115,6 +101,23 @@ public class CalculatorGUI {
         addCalculatorButton(calculatorPanel, "0", darkGrey, darkGreyHover, buttons);
         addCalculatorButton(calculatorPanel, ",", darkGrey, darkGreyHover, buttons);
         addCalculatorButton(calculatorPanel, "=", orange, orangeHover, buttons);
+
+        ActionMap actionMap = window.getRootPane().getActionMap();
+
+        for (Map.Entry<String, JButton> entry : buttons.entrySet()) {
+            String key = entry.getKey();
+
+            if (key.length() == 1) {
+                inputMap.put(KeyStroke.getKeyStroke(key), key);
+            }
+
+            actionMap.put(key, new AbstractAction() {
+                @Override
+                public void actionPerformed(ActionEvent e) {
+                    entry.getValue().doClick();
+                }
+            });
+        }
 
         window.setVisible(true);
     }
