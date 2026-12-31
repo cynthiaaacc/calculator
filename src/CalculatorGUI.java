@@ -107,6 +107,53 @@ public class CalculatorGUI {
         for (Map.Entry<String, JButton> entry : buttons.entrySet()) {
             String key = entry.getKey();
 
+            //Action listener para numeros
+            if (key.matches("[0-9]")) {
+                entry.getValue().addActionListener(e -> {
+                    String currentText = textField.getText();
+
+                    if (currentText.equals("0")) {
+                        textField.setText(key);
+                    } else {
+                        textField.setText(currentText + key);
+                    }
+                    
+                });
+            }
+
+            //Action listener teclas especiales
+            if (key.equals("<=")) {
+                entry.getValue().addActionListener(e -> {
+                    String currentText = textField.getText();
+
+                    if (currentText.length() <= 1) {
+                        textField.setText("0");
+                    } else {
+                        textField.setText(currentText.substring(0, currentText.length() - 1));
+                    }
+                });
+            }
+
+            if (key.equals("AC")) {
+                entry.getValue().addActionListener(e -> {
+                    textField.setText("0");
+                });
+            }
+
+            if (key.equals("+/-")) {
+                entry.getValue().addActionListener(e -> {
+                    String currentText = textField.getText();
+
+                    if (currentText.startsWith("-")) {
+                        textField.setText(currentText.substring(1));
+                    } else {
+                        textField.setText("-" + currentText);
+                    }
+                });
+            }
+
+
+
             if (key.length() == 1) {
                 inputMap.put(KeyStroke.getKeyStroke(key), key);
             }
